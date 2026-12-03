@@ -35,13 +35,13 @@ public class ProviderHub {
         var customFolder = saveFolder.child("providers");
         if(!customFolder.exists()) customFolder.mkdirs();
         for(var custom : customFolder.seq()){
-            Log.info("Loading custom provider: " + custom.nameWithoutExtension());
-            var p = parse(custom.nameWithoutExtension(), Jval.read(custom.readString("UTF-8")), true);
+            String name = custom.nameWithoutExtension();
+            var p = parse(name, Jval.read(custom.readString("UTF-8")), true);
             if(p == null){
-                Log.err("Something is wrong!");
+                Log.err("Failed to loaded custom provider: " + name);
             }else{
                 all.add(p);
-                Log.info("success.");
+                Log.info("Loaded custom provider: " + name);
             }
         }
 

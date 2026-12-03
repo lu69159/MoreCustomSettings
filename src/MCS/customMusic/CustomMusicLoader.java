@@ -65,6 +65,7 @@ public class CustomMusicLoader {
 
         sound.planetMusicMap.clear();
         for(var p : content.planets()){
+            if(!p.accessible) continue;
             planets.add(new MusicSeq(p.name, musicFolder.child("planets"), sound.planetMusicMap.get(p)){
                 @Override
                 public void setMusics(boolean isCustom) {

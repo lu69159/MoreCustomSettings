@@ -55,9 +55,12 @@ public abstract class MusicSeq{
                                 @Override
                                 public void setLooping(boolean isLooping){}
                             };
+                            Log.info("Loaded " + name + " music.");
+                            break;
                         }
                     }
                 }
+                if(namedMusic == null) Log.warn(name + " music is null");
             }else{
                 for(Fi file : folder.seq()){
                     if(isMusic(file)){
@@ -65,6 +68,9 @@ public abstract class MusicSeq{
                             @Override
                             public void setLooping(boolean isLooping){}
                         });
+                        Log.info("Loaded " + name + " music: " + getFileName(file));
+                    }else{
+                        Log.warn(file.name() + " in " + name + " folder is not a valid music file.");
                     }
                 }
             }

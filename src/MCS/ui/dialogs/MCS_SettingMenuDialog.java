@@ -35,9 +35,7 @@ public class MCS_SettingMenuDialog {
         Events.on(MusicImportDialogShowEvent.class, e -> {
             new MusicImportDialog((e.from == null ? "@importMusic" : e.isCopied ? "@musicList.copy" : "@musicList.move"), e.from, e.isImported, e.isCopied).show();
         });
-        Events.run(RebuildMusicListEvent.class, () -> {
-            if(musicListDialog.isShown()) rebuildMusicList();
-        });
+        Events.run(RebuildMusicListEvent.class, this::rebuildMusicList);
     }
 
     public Cons<SettingsTable> settingBuilder = t -> {
