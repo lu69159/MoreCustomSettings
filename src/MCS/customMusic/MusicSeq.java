@@ -46,37 +46,42 @@ public abstract class MusicSeq{
         dispose();
         namedMusic = null;
         musics.clear();
-        try{
-            if(isNamed){
-                for(Fi file : folder.seq()){
-                    if(isMusic(file)){
-                        if(getFileName(file).equals(name)){
+        if(isNamed){
+            for(Fi file : folder.seq()){
+                if(isMusic(file)){
+                    if(getFileName(file).equals(name)){
+                        try{
                             namedMusic = new Music(file){
                                 @Override
                                 public void setLooping(boolean isLooping){}
                             };
                             Log.info("Loaded " + name + " music.");
                             break;
+                        }catch(Exception e){
+                            ui.showException(e);
+                            Log.err("Failed to load " + name + " music.");
                         }
                     }
                 }
-                if(namedMusic == null) Log.warn(name + " music is null");
-            }else{
-                for(Fi file : folder.seq()){
-                    if(isMusic(file)){
+            }
+            if(namedMusic == null) Log.warn(name + " music is null");
+        }else{
+            for(Fi file : folder.seq()){
+                if(isMusic(file)){
+                    try{
                         musics.add(new Music(file){
                             @Override
                             public void setLooping(boolean isLooping){}
                         });
                         Log.info("Loaded " + name + " music: " + getFileName(file));
-                    }else{
-                        Log.warn(file.name() + " in " + name + " folder is not a valid music file.");
+                    }catch(Exception e){
+                        ui.showException(e);
+                        Log.err("Failed to load " + name + " music: " + getFileName(file));
                     }
+                }else{
+                    Log.warn(file.name() + " in " + name + " folder is not a valid music file.");
                 }
             }
-        }catch(Exception e){
-            ui.showException(e);
-            Log.err(e);
         }
         setMusics(settings.getBool("enableCustomMusic", false));
     }

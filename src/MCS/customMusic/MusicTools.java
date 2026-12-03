@@ -11,7 +11,7 @@ public class MusicTools {
     private static final Pattern pattern = Pattern.compile("[^-0-9a-zA-Z -)(\\[\\]]");
 
     public static boolean isMusic(Fi fi){
-        return (fi.extension().equals("ogg") || fi.extension().equals("mp3")|| fi.extension().equals("wav")) && fi.name().lastIndexOf("__") != -1;
+        return (fi.extEquals("ogg") || fi.extEquals("mp3")|| fi.extEquals("wav")) && fi.name().lastIndexOf("__") != -1;
     }
 
     public static boolean isSameMusic(Music current, Music music, boolean replace){
@@ -42,14 +42,10 @@ public class MusicTools {
     }
     public static String encodeFileName(Fi file){
         if(file == null) return "";
-        if(pattern.matcher(file.nameWithoutExtension()).find()){
-            return "encodeName_" + encodeName(file.nameWithoutExtension());
-        }else{
-            return file.nameWithoutExtension();
-        }
+        return encodeString(file.nameWithoutExtension());
     }
     public static String getFileName(Fi file){
-        if(file == null) return ""; //DAMN FOO,吃饱撑给音乐file搞成null
+        if(file == null) return "";
         String realName = file.nameWithoutExtension();
         int index = realName.lastIndexOf("__");
         if(index < 0) return realName;

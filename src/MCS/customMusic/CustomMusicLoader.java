@@ -4,6 +4,7 @@ import arc.*;
 import arc.audio.*;
 import arc.files.*;
 import arc.struct.*;
+import arc.util.*;
 import mindustry.gen.*;
 import mindustry.ui.*;
 
@@ -191,8 +192,13 @@ public class CustomMusicLoader {
     }
 
     private boolean importMusicFromFi(Fi[] files, String folderName, boolean isImport, boolean isCopied){
-        boolean successImported = false;
+        boolean successImported = true;
         for(var fi : files){
+            if(!isMusic(fi)){
+                Log.err("Invalid file: " + fi.nameWithoutExtension());
+                successImported = false;
+                continue;
+            }
             try{
                 Fi folder = Core.settings.getDataDirectory().child("MCS-music").child(folderName);
                 if(!folder.exists()) folder.mkdirs();
@@ -200,11 +206,12 @@ public class CustomMusicLoader {
                 Fi to = folder.child((isImport ? encodeFileName(fi) : encodeString(getMusicName(fi))) + "__" + fi.length() + "." + fi.extension());
                 if(isImport || isCopied) fi.copyTo(to);
                 else fi.moveTo(to);
-                successImported = true;
             }catch(Exception e){
                 ui.showException(e);
+                successImported = false;
             }
         }
+        if(!successImported) ui.showErrorMessage("@musicSquare.unusableExt");
         return successImported;
     }
     private boolean importNamedMusicFromFi(Fi[] files, String fileName, boolean isImport, boolean isCopied){
@@ -214,6 +221,12 @@ public class CustomMusicLoader {
         if(!folder.exists()) folder.mkdirs();
 
         var fi = files[0];
+
+        if(!isMusic(fi)){
+            ui.showErrorMessage("@musicSquare.unusableExt");
+            Log.err("Invalid file: " + fi.nameWithoutExtension());
+            return false;
+        }
 
         try{
             for(var f : folder.seq()){
