@@ -1,0 +1,79 @@
+name: Make Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Release name"
+        required: true
+        type: string
+      description:
+        description: "Release description / changelog (optional)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Android build tools PATH
+        run: echo "${ANDROID_HOME}/build-tools/34.0.0" >> "$GITHUB_PATH"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Use official Gradle distribution in CI
+        run: sed -i 's|^distributionUrl=.*|distributionUrl=https\\://services.gradle.org/distributions/gradle-9.8.0-bin.zip|' gradle/wrapper/gradle-wrapper.properties
+
+      - name: Build mod jar
+        run: |
+          chmod +x ./gradlew
+          ./gradlew deploy -PuseLocalDeps=false
+
+      - name: Extract mod version
+        id: mod_info
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          mod_hjson = Path("mod.hjson").read_text(encoding="utf-8")
+          match = re.search(r"(?m)^\s*version\s*:\s*['\"]?([^'\"\s#]+)", mod_hjson)
+          if not match:
+              raise SystemExit("Could not find a version in mod.hjson")
+
+          version = match.group(1)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"version={version}\n")
+          print(f"Release version: {version}")
+          PY
+
+      - name: Create and push release tag
+        env:
+          VERSION: ${{ steps.mod_info.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$VERSION"
+          git push origin "$VERSION"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.mod_info.outputs.version }}
+          name: ${{ inputs.name }}
+          body: ${{ inputs.description }}
+          generate_release_notes: true
+          files: build/libs/${{ github.event.repository.name }}.jar
