@@ -80,6 +80,12 @@ jobs:
               output.write(f"description<<{delimiter}\n{description}\n{delimiter}\n")
           PY
 
+      - name: Add version to mod jar filename
+        env:
+          REPOSITORY: ${{ github.event.repository.name }}
+          VERSION: ${{ steps.mod_info.outputs.version }}
+        run: cp "build/libs/${REPOSITORY}.jar" "build/libs/${REPOSITORY}${VERSION}.jar"
+
       - name: Create and push release tag
         env:
           VERSION: ${{ steps.mod_info.outputs.version }}
@@ -97,4 +103,4 @@ jobs:
           body: ${{ steps.release_description.outputs.description }}
           prerelease: ${{ inputs.prerelease }}
           generate_release_notes: true
-          files: build/libs/${{ github.event.repository.name }}.jar
+          files: build/libs/${{ github.event.repository.name }}${{ steps.mod_info.outputs.version }}.jar
