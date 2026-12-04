@@ -195,15 +195,15 @@ public class CustomMusicLoader {
         boolean successImported = true;
         for(var fi : files){
             if(!isMusic(fi)){
-                Log.err("Invalid file: " + fi.nameWithoutExtension());
+                Log.err("Invalid file: " + fi.name());
                 successImported = false;
-                continue;
+                break;
             }
             try{
                 Fi folder = Core.settings.getDataDirectory().child("MCS-music").child(folderName);
                 if(!folder.exists()) folder.mkdirs();
 
-                Fi to = folder.child((isImport ? encodeFileName(fi) : encodeString(getMusicName(fi))) + "__" + fi.length() + "." + fi.extension());
+                Fi to = folder.child(encodeString(isImport ? fi.name() : getMusicName(fi)) + "__" + fi.length() + "." + fi.extension());
                 if(isImport || isCopied) fi.copyTo(to);
                 else fi.moveTo(to);
             }catch(Exception e){
@@ -224,7 +224,7 @@ public class CustomMusicLoader {
 
         if(!isMusic(fi)){
             ui.showErrorMessage("@musicSquare.unusableExt");
-            Log.err("Invalid file: " + fi.nameWithoutExtension());
+            Log.err("Invalid file: " + fi.name());
             return false;
         }
 
@@ -238,7 +238,7 @@ public class CustomMusicLoader {
             String settingName = fileName.equals("menu") ? "MCSmenuMusicName" : fileName.equals("editor") ? "MCSeditorMusicName" : "MCSplanetMusicName-" + fileName;
             Fi to = folder.child(encodeString(fileName) + "__" + fi.length() + "." + fi.extension());
             if(isImport){
-                Core.settings.put(settingName, fi.nameWithoutExtension());
+                Core.settings.put(settingName, fi.name());
                 fi.copyTo(to);
             }else{
                 Core.settings.put(settingName, getMusicName(fi));

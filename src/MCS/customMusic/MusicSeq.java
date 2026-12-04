@@ -48,7 +48,7 @@ public abstract class MusicSeq{
         musics.clear();
         if(isNamed){
             for(Fi file : folder.seq()){
-                if(isMusic(file)){
+                if(isMusic(file) && file.name().lastIndexOf("__") != -1){
                     if(getFileName(file).equals(name)){
                         try{
                             namedMusic = new Music(file){
@@ -59,7 +59,7 @@ public abstract class MusicSeq{
                             break;
                         }catch(Exception e){
                             ui.showException(e);
-                            Log.err("Failed to load " + name + " music.");
+                            Log.err("Failed to load " + name + " music, because " + e.getMessage());
                         }
                     }
                 }
@@ -67,7 +67,7 @@ public abstract class MusicSeq{
             if(namedMusic == null) Log.warn(name + " music is null");
         }else{
             for(Fi file : folder.seq()){
-                if(isMusic(file)){
+                if(isMusic(file) && file.name().lastIndexOf("__") != -1){
                     try{
                         musics.add(new Music(file){
                             @Override
@@ -76,7 +76,7 @@ public abstract class MusicSeq{
                         Log.info("Loaded " + name + " music: " + getFileName(file));
                     }catch(Exception e){
                         ui.showException(e);
-                        Log.err("Failed to load " + name + " music: " + getFileName(file));
+                        Log.err("Failed to load " + name + " music: " + getFileName(file) + ", because " + e.getMessage());
                     }
                 }else{
                     Log.warn(file.name() + " in " + name + " folder is not a valid music file.");

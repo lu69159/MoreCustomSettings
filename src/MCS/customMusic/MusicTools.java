@@ -11,7 +11,7 @@ public class MusicTools {
     private static final Pattern pattern = Pattern.compile("[^-0-9a-zA-Z -)(\\[\\]]");
 
     public static boolean isMusic(Fi fi){
-        return (fi.extEquals("ogg") || fi.extEquals("mp3")|| fi.extEquals("wav")) && fi.name().lastIndexOf("__") != -1;
+        return (fi.extEquals("ogg") || fi.extEquals("mp3")|| fi.extEquals("wav"));
     }
 
     public static boolean isSameMusic(Music current, Music music, boolean replace){
@@ -39,10 +39,6 @@ public class MusicTools {
         }else{
             return nameWithoutExtension;
         }
-    }
-    public static String encodeFileName(Fi file){
-        if(file == null) return "";
-        return encodeString(file.nameWithoutExtension());
     }
     public static String getFileName(Fi file){
         if(file == null) return "";
