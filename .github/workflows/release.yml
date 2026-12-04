@@ -65,6 +65,21 @@ jobs:
           print(f"Release version: {version}")
           PY
 
+      - name: Format release description
+        id: release_description
+        env:
+          DESCRIPTION: ${{ inputs.description }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import uuid
+
+          description = os.environ["DESCRIPTION"].replace("\\n", "\n")
+          delimiter = f"EOF_{uuid.uuid4().hex}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"description<<{delimiter}\n{description}\n{delimiter}\n")
+          PY
+
       - name: Create and push release tag
         env:
           VERSION: ${{ steps.mod_info.outputs.version }}
@@ -79,7 +94,7 @@ jobs:
         with:
           tag_name: ${{ steps.mod_info.outputs.version }}
           name: ${{ inputs.name }}
-          body: ${{ inputs.description }}
+          body: ${{ steps.release_description.outputs.description }}
           prerelease: ${{ inputs.prerelease }}
           generate_release_notes: true
           files: build/libs/${{ github.event.repository.name }}.jar
