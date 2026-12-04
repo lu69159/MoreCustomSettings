@@ -23,12 +23,11 @@ public class Track{
         if(b0 == 'I' && b1 == 'D' && d[2] == '3') return "mp3";       // ID3
         if(b0 == 0xFF && (b1 & 0xE0) == 0xE0) return "mp3";            // MPEG
         if(b0 == 'O' && b1 == 'g' && d[2] == 'g' && d[3] == 'S') return "ogg";
-        if(b0 == 'f' && b1 == 'L' && d[2] == 'a' && d[3] == 'C') return "flac";
         if(b0 == 'R' && b1 == 'I' && d[2] == 'F' && d[3] == 'F' && d[8] == 'W' && d[9] == 'A' && d[10] == 'V' && d[11] == 'E') return "wav";
         return "";
     }
     private boolean isUsableExtension(byte[] d){
-        return extension(d).equals("mp3") || extension(d).equals("ogg") || extension(d).equals("flac") || extension(d).equals("wav");
+        return extension(d).equals("mp3") || extension(d).equals("ogg") || extension(d).equals("wav");
     }
 
     public void downloadToTmp(Cons<Fi> done, Cons<Throwable> err, boolean isPreview){
