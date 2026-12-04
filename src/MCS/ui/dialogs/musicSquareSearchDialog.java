@@ -45,14 +45,7 @@ public class musicSquareSearchDialog extends BaseDialog {
         resource.onSearchComplete = this::complete;
         hidden(() -> {
             stopPreviewListening();
-            searchField.setText("");
-            word = "";
-            resource.allResults.clear();
-            resultTable.clear();
-            clearCoverTextures();
-            var sound = (CustomSoundControl)control.sound;
-            sound.musicLoader.tmp.deleteDirectory();
-            sound.musicLoader.tmp.mkdirs();
+            if(!Core.settings.getBool("musicSquare-cache")) clearCache();
         });
     }
 
@@ -198,6 +191,17 @@ public class musicSquareSearchDialog extends BaseDialog {
             }
             if(Core.settings.getBool("musicSquare-test", false)) Log.info("Found " + resource.allResults.size + " result(s) at all\n");
         }
+    }
+
+    private void clearCache(){
+        searchField.setText("");
+        word = "";
+        resource.allResults.clear();
+        resultTable.clear();
+        clearCoverTextures();
+        var sound = (CustomSoundControl)control.sound;
+        sound.musicLoader.tmp.deleteDirectory();
+        sound.musicLoader.tmp.mkdirs();
     }
 
     private void clearCoverTextures(){
@@ -374,6 +378,7 @@ public class musicSquareSearchDialog extends BaseDialog {
             cont.add(new SettingsMenuDialog.SettingsTable(){{
                 pref(new MCS_SettingMenuDialog.TitleSetting("@musicSquare.searchSettings"));
 
+                checkPref("musicSquare-cache", false);
                 sliderPref("musicSquare-limit", 10, 1, 30, i -> i + "");
                 sliderPref("musicSquare-timeout", 15, 0, 60, i -> i == 0 ? "@musicSquare.unlimit" : Core.bundle.format("setting.seconds", i));
                 if(!mobile){
