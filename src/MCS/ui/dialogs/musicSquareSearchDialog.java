@@ -157,6 +157,9 @@ public class musicSquareSearchDialog extends BaseDialog {
         var sound = (CustomSoundControl)control.sound;
         String tmp = searchField.getText();
         if(!isLoading && !tmp.isEmpty() && (!word.equals(tmp) || resourceChanged)){
+            sound.musicLoader.tmp.deleteDirectory();
+            sound.musicLoader.tmp.mkdirs();
+            clearCoverTextures();
             word = tmp;
             resourceChanged = false;
             sound.stopPreView();
@@ -167,7 +170,6 @@ public class musicSquareSearchDialog extends BaseDialog {
 
     private void loading(){
         isLoading = true;
-        clearCoverTextures();
         resultTable.clear();
         resultTable.top().left();
         resultTable.add("@loading").pad(20);
