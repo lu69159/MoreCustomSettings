@@ -1,6 +1,5 @@
 package MCS.customMusic;
 
-import arc.Core;
 import arc.audio.*;
 import arc.files.*;
 import arc.util.Log;

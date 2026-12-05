@@ -140,17 +140,17 @@ public class CustomMusicLoader {
                 settings.put("MCSeditorMusicName", newName);
             }
             else{
-                boolean[] isPlanetMusic = { false };
-                planets.each(p -> {
+                boolean isPlanetMusic = false;
+                for(var p : planets){
                     if(p.namedMusic == m){
                         settings.put("MCSplanetMusicName-" + p.name, newName);
-                        isPlanetMusic[0] = true;
+                        isPlanetMusic = true;
                     }
-                });
-                if(isPlanetMusic[0]) return;
-
-                m.file.moveTo(m.file.parent().child(encodeString(newName) + "__" + m.file.length() + "." + getExtension(m.file)));
-                reload(m.file.parent().name());
+                }
+                if(!isPlanetMusic){
+                    m.file.moveTo(m.file.parent().child(encodeString(newName) + "__" + m.file.length() + "." + getExtension(m.file)));
+                    reload(getFolderName(m.file.parent().name()));
+                }
                 Events.fire(new RebuildMusicBarEvent());
             }
             Events.fire(new RebuildMusicListEvent());
