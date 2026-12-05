@@ -32,40 +32,8 @@ public class MusicTools {
 
         Log.warn("无法直接获取文件名，尝试通过uri获取...");
 
-        Object cursor = null;
-        try{
-            Class<?> uriClass = Class.forName("android.net.Uri");
-            Object uri = uriClass.getMethod("parse", String.class).invoke(null, fi.path());
-            Object resolver = Class.forName("android.content.Context")
-                    .getMethod("getContentResolver").invoke(Core.app);
-            cursor = Class.forName("android.content.ContentResolver")
-                    .getMethod("query", uriClass, String[].class, String.class, String[].class, String.class)
-                    .invoke(resolver, uri, new String[]{"_display_name"}, null, null, null);
-
-            if(cursor != null){
-                Class<?> cursorClass = Class.forName("android.database.Cursor");
-                if((boolean)cursorClass.getMethod("moveToFirst").invoke(cursor)){
-                    int index = (int)cursorClass.getMethod("getColumnIndex", String.class)
-                            .invoke(cursor, "_display_name");
-                    if(index >= 0){
-                        String realName = (String)cursorClass.getMethod("getString", int.class).invoke(cursor, index);
-                        if(realName != null && !realName.isEmpty()) return realName;
-                    }
-                }
-            }
-        }catch(Exception e){
-            Log.err("Failed to getFileName: " + e);
-        }finally{
-            if(cursor != null){
-                try{
-                    Class.forName("android.database.Cursor").getMethod("close").invoke(cursor);
-                }catch(Exception e){
-                    Log.err("finally执行失败: " + e);
-                }
-            }
-        }
-
-        Log.warn("最终获取到的文件名:"+name);
+        name = AndroidFiUtils.getRealName(fi);
+        Log.info("获取到的name: " + name);
         return name;
     }
 

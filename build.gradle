@@ -7,6 +7,7 @@ sourceSets.main.java.srcDirs = ["src"]
 ext.useLocalDeps = project.hasProperty('useLocalDeps') ? property('useLocalDeps').toBoolean() : true
 
 repositories{
+    google()
     mavenCentral()
     if(!useLocalDeps){
         ivy{
@@ -66,6 +67,7 @@ dependencies{
         compileOnly "com.github.Anuken.Arc:arc-core:$mindustryVersion"
         compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
     }
+    compileOnly "com.google.android:android:4.1.1.4"
 
     annotationProcessor "com.github.Anuken:jabel:$jabelVersion"
 }
