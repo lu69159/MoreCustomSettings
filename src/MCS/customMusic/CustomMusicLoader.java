@@ -206,11 +206,10 @@ public class CustomMusicLoader {
                 break;
             }
             try{
-                String extension = getExtension(fi);
                 Fi folder = Core.settings.getDataDirectory().child("MCS-music").child(folderName);
                 if(!folder.exists()) folder.mkdirs();
 
-                Fi to = folder.child(encodeString(isImport ? getFileNameWithoutExtension(fi) : getMusicName(fi)) + "__" + fi.length() + "." + extension);
+                Fi to = folder.child(encodeString(isImport ? getFileNameWithoutExtension(fi) : getMusicName(fi)) + "__" + fi.length() + "." + getExtension(fi));
                 if(isImport || isCopied) fi.copyTo(to);
                 else fi.moveTo(to);
             }catch(Exception e){
@@ -243,8 +242,7 @@ public class CustomMusicLoader {
             }
 
             String settingName = fileName.equals("menu") ? "MCSmenuMusicName" : fileName.equals("editor") ? "MCSeditorMusicName" : "MCSplanetMusicName-" + fileName;
-            String extension = getExtension(fi);
-            Fi to = folder.child(encodeString(fileName) + "__" + fi.length() + "." + extension);
+            Fi to = folder.child(encodeString(fileName) + "__" + fi.length() + "." + getExtension(fi));
             if(isImport){
                 Core.settings.put(settingName, getFileNameWithoutExtension(fi));
                 fi.copyTo(to);

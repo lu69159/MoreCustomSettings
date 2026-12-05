@@ -3,6 +3,7 @@ package MCS.customMusic;
 import arc.Core;
 import arc.audio.*;
 import arc.files.*;
+import arc.util.Log;
 
 import java.io.File;
 import java.nio.charset.*;
@@ -27,9 +28,10 @@ public class MusicTools {
         if(fi == null) return "";
 
         String name = fi.name();
-        if(!name.startsWith("audio:") || !getExtensionFromString(name).isEmpty() || Core.app == null || !Core.app.isAndroid()){
+        if(!name.startsWith("audio") || !Core.app.isAndroid()){
             return name;
         }
+        Log.warn("Fuck Android(测试信息)");
         try{
             Class<?> uriClass = Class.forName("android.net.Uri");
             Object uri = uriClass.getMethod("parse", String.class).invoke(null, fi.path());
@@ -50,9 +52,10 @@ public class MusicTools {
             }finally{
                 Class.forName("android.database.Cursor").getMethod("close").invoke(cursor);
             }
-        }catch(ReflectiveOperationException | RuntimeException ignored){
-            // Keep the synthetic name so the caller can report the unsupported file clearly.
+        }catch(ReflectiveOperationException | RuntimeException e){
+            Log.err("读取有问题：" + e);
         }
+        Log.info("读取到的文件名：" + name);
         return name;
     }
 
