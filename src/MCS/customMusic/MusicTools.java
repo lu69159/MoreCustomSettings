@@ -15,6 +15,7 @@ public class MusicTools {
     private static final Pattern pattern = Pattern.compile("[^-0-9a-zA-Z -)(\\[\\]]");
 
     public static boolean isMusic(Fi fi){
+        if(fi.isDirectory()) return false;
         String extension = getExtension(fi);
         return extension.equalsIgnoreCase("ogg") || extension.equalsIgnoreCase("mp3") || extension.equalsIgnoreCase("wav");
     }
