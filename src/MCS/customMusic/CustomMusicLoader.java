@@ -18,8 +18,7 @@ public class CustomMusicLoader {
     public MusicSeq menu, editor, ambient, dark, boss;
     public Seq<MusicSeq> planets = new Seq<>();
     final CustomSoundControl sound;
-
-    //TODO：ambient, dark, boss对应名称直接改为文件夹名，避免重复转换
+    
     public CustomMusicLoader(CustomSoundControl sound){
         this.sound = sound;
         musicFolder = Core.settings.getDataDirectory().child("MCS-music");
@@ -45,19 +44,19 @@ public class CustomMusicLoader {
                 sound.editorMusic = getNamedMusic(isCustom);
             }
         };
-        ambient = new MusicSeq("ambient", musicFolder.child("a"), sound.ambientMusic, Seq.with(Musics.game1, Musics.game3, Musics.game6, Musics.game8, Musics.game9, Musics.fine)){
+        ambient = new MusicSeq("a", musicFolder.child("a"), sound.ambientMusic, Seq.with(Musics.game1, Musics.game3, Musics.game6, Musics.game8, Musics.game9, Musics.fine)){
             @Override
             public void setMusics(boolean isCustom) {
                 sound.ambientMusic = getMusics(isCustom);
             }
         };
-        dark = new MusicSeq("dark", musicFolder.child("d"), sound.darkMusic, Seq.with(Musics.game2, Musics.game5, Musics.game7, Musics.game4)){
+        dark = new MusicSeq("d", musicFolder.child("d"), sound.darkMusic, Seq.with(Musics.game2, Musics.game5, Musics.game7, Musics.game4)){
             @Override
             public void setMusics(boolean isCustom) {
                 sound.darkMusic = getMusics(isCustom);
             }
         };
-        boss = new MusicSeq("boss", musicFolder.child("b"), sound.bossMusic, Seq.with(Musics.boss1, Musics.boss2, Musics.game2, Musics.game5)){
+        boss = new MusicSeq("b", musicFolder.child("b"), sound.bossMusic, Seq.with(Musics.boss1, Musics.boss2, Musics.game2, Musics.game5)){
             @Override
             public void setMusics(boolean isCustom) {
                 sound.bossMusic = getMusics(isCustom);
@@ -149,7 +148,7 @@ public class CustomMusicLoader {
                 }
                 if(!isPlanetMusic){
                     m.file.moveTo(m.file.parent().child(encodeString(newName) + "__" + m.file.length() + "." + getExtension(m.file)));
-                    reload(getFolderName(m.file.parent().name()));
+                    reload(m.file.parent().name());
                 }
                 Events.fire(new RebuildMusicBarEvent());
             }
@@ -160,8 +159,8 @@ public class CustomMusicLoader {
     }
     public void moveMusic(Fi from, String name, boolean isCopied, boolean isDownloaded){
         boolean done = false;
-        if(name.equals("ambient") || name.equals("dark") || name.equals("boss")){
-            if(importMusicFromFi(Seq.with(from).toArray(), getFolderName(name),false, isCopied)) done = true;
+        if(name.equals("a") || name.equals("d") || name.equals("b")){
+            if(importMusicFromFi(Seq.with(from).toArray(), name,false, isCopied)) done = true;
         }else{
             if(importNamedMusicFromFi(Seq.with(from).toArray(), name, false, isCopied)) done = true;
         }
@@ -173,9 +172,9 @@ public class CustomMusicLoader {
         }
     }
     public void importMusic(String name){
-        if(name.equals("ambient") || name.equals("dark") || name.equals("boss")){
+        if(name.equals("a") || name.equals("d") || name.equals("b")){
             FileChooser.open("ogg", "mp3", "wav").submitMulti(files -> {
-                if(importMusicFromFi(files, getFolderName(name), true, true)){
+                if(importMusicFromFi(files, name, true, true)){
                     ui.showInfo("@importMusic.imported");
                     reload(name);
                     Events.fire(new RebuildMusicBarEvent());
