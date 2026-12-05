@@ -198,10 +198,9 @@ public class CustomMusicLoader {
     private boolean importMusicFromFi(Fi[] files, String folderName, boolean isImport, boolean isCopied){
         boolean successImported = true;
         for(var fi : files){
-            String realName = getFileName(fi);
             if(!isMusic(fi)){
                 ui.showErrorMessage("@musicSquare.unusableExt");
-                Log.err("Invalid file: " + realName);
+                Log.err("Invalid file: " + fi.name());
                 successImported = false;
                 break;
             }
@@ -226,11 +225,10 @@ public class CustomMusicLoader {
         if(!folder.exists()) folder.mkdirs();
 
         var fi = files[0];
-        String realName = getFileName(fi);
 
         if(!isMusic(fi)){
             ui.showErrorMessage("@musicSquare.unusableExt");
-            Log.err("Invalid file: " + realName);
+            Log.err("Invalid file: " + fi.name());
             return false;
         }
 

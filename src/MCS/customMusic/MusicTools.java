@@ -5,6 +5,7 @@ import arc.audio.*;
 import arc.files.*;
 import arc.util.Log;
 
+import java.io.*;
 import java.nio.charset.*;
 import java.util.*;
 import java.util.regex.*;
@@ -18,35 +19,31 @@ public class MusicTools {
         return extension.equalsIgnoreCase("ogg") || extension.equalsIgnoreCase("mp3") || extension.equalsIgnoreCase("wav");
     }
 
-    /**
-     * Returns the file name, including its extension, using the Android document provider when needed.
-     * (Fuck Android!!!!)
-     * */
-    public static String getFileName(Fi fi){
-        if(fi == null) return "";
-
-        String name = fi.name();
-        if(!Core.app.isAndroid() || !fi.extension().isEmpty()){
-            return name;
-        }
-
-        Log.warn("无法直接获取文件名，尝试通过uri获取...");
-
-        name = AndroidFiUtils.getRealName(fi);
-        Log.info("获取到的name: " + name);
-        return name;
-    }
-
     public static String getFileNameWithoutExtension(Fi fi){
-        if(!Core.app.isAndroid()) return fi.nameWithoutExtension();
-        String name = getFileName(fi);
-        int dot = name.lastIndexOf('.');
-        return dot < 0 ? name : name.substring(0, dot);
+        if(!Core.app.isAndroid() || !fi.extension().isEmpty()) return fi.nameWithoutExtension();
+        return "unknown music";
     }
 
     public static String getExtension(Fi fi){
-        if(!Core.app.isAndroid()) return fi.extension();
-        return getExtensionFromString(getFileName(fi));
+        if(!fi.extension().isEmpty()) return fi.extension();
+        else{
+            try(InputStream in = fi.read()){
+                return musicExtension(in.readNBytes(12));
+            }catch(Exception e){
+                Log.err("Failed to read file extension: " + e.getMessage());
+                return "";
+            }
+        }
+    }
+
+    public static String musicExtension(byte[] d){
+        if(d == null || d.length < 12) return "";
+        int b0 = d[0] & 0xFF, b1 = d[1] & 0xFF;
+        if(b0 == 'I' && b1 == 'D' && d[2] == '3') return "mp3";       // ID3
+        if(b0 == 0xFF && (b1 & 0xE0) == 0xE0) return "mp3";            // MPEG
+        if(b0 == 'O' && b1 == 'g' && d[2] == 'g' && d[3] == 'S') return "ogg";
+        if(b0 == 'R' && b1 == 'I' && d[2] == 'F' && d[3] == 'F' && d[8] == 'W' && d[9] == 'A' && d[10] == 'V' && d[11] == 'E') return "wav";
+        return "";
     }
 
     private static String getExtensionFromString(String name){

@@ -17,17 +17,9 @@ public class Track{
     public String name;
     public @Nullable ProviderParser.TmpTrack cache;
 
-    private String extension(byte[] d){
-        if(d.length < 12) return "";
-        int b0 = d[0] & 0xFF, b1 = d[1] & 0xFF;
-        if(b0 == 'I' && b1 == 'D' && d[2] == '3') return "mp3";       // ID3
-        if(b0 == 0xFF && (b1 & 0xE0) == 0xE0) return "mp3";            // MPEG
-        if(b0 == 'O' && b1 == 'g' && d[2] == 'g' && d[3] == 'S') return "ogg";
-        if(b0 == 'R' && b1 == 'I' && d[2] == 'F' && d[3] == 'F' && d[8] == 'W' && d[9] == 'A' && d[10] == 'V' && d[11] == 'E') return "wav";
-        return "";
-    }
     private boolean isUsableExtension(byte[] d){
-        return extension(d).equals("mp3") || extension(d).equals("ogg") || extension(d).equals("wav");
+        String extension = musicExtension(d);
+        return extension.equals("mp3") || extension.equals("ogg") || extension.equals("wav");
     }
 
     public void downloadToTmp(Cons<Fi> done, Cons<Throwable> err, boolean isPreview){
@@ -62,7 +54,7 @@ public class Track{
                         return;
                     }
 
-                    String ext = extension(data);
+                    String ext = musicExtension(data);
                     String sanitized = encodeString(artist + " - " + name);
                     var tmpMusic = sound.musicLoader.tmp.child(sanitized + "__" + this.hashCode() + "." + ext);
                     tmpMusic.writeBytes(data);
@@ -85,7 +77,7 @@ public class Track{
                 return;
             }
 
-            String ext = extension(data);
+            String ext = musicExtension(data);
 
             String sanitized = encodeString(artist + " - " + name);
             var tmpMusic = sound.musicLoader.tmp.child(sanitized + "__" + this.hashCode() + "." + ext);
