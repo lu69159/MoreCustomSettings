@@ -19,6 +19,8 @@ public class MusicTools {
         return extension.equalsIgnoreCase("ogg") || extension.equalsIgnoreCase("mp3") || extension.equalsIgnoreCase("wav");
     }
 
+    //部分安卓系统返回name()为uri格式: audio:1000...
+
     public static String getExtension(Fi fi){
         if(!fi.extension().isEmpty()) return fi.extension();
         else{
