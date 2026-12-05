@@ -133,10 +133,10 @@ public class CustomMusicLoader {
 
     public void renameMusic(Music m, String newName){
         try{
-            if(getFileName(m.file).equals("menu")){
+            if(decodeFileName(m.file).equals("menu")){
                 settings.put("MCSmenuMusicName", newName);
             }
-            else if(getFileName(m.file).equals("editor")){
+            else if(decodeFileName(m.file).equals("editor")){
                 settings.put("MCSeditorMusicName", newName);
             }
             else{
@@ -198,17 +198,19 @@ public class CustomMusicLoader {
     private boolean importMusicFromFi(Fi[] files, String folderName, boolean isImport, boolean isCopied){
         boolean successImported = true;
         for(var fi : files){
+            String realName = getFileName(fi);
             if(!isMusic(fi)){
                 ui.showErrorMessage("@musicSquare.unusableExt");
-                Log.err("Invalid file: " + fi.name());
+                Log.err("Invalid file: " + realName);
                 successImported = false;
                 break;
             }
             try{
+                String extension = getExtension(fi);
                 Fi folder = Core.settings.getDataDirectory().child("MCS-music").child(folderName);
                 if(!folder.exists()) folder.mkdirs();
 
-                Fi to = folder.child(encodeString(isImport ? fi.name() : getMusicName(fi)) + "__" + fi.length() + "." + fi.extension());
+                Fi to = folder.child(encodeString(isImport ? getFileNameWithoutExtension(fi) : getMusicName(fi)) + "__" + fi.length() + "." + extension);
                 if(isImport || isCopied) fi.copyTo(to);
                 else fi.moveTo(to);
             }catch(Exception e){
@@ -225,24 +227,26 @@ public class CustomMusicLoader {
         if(!folder.exists()) folder.mkdirs();
 
         var fi = files[0];
+        String realName = getFileName(fi);
 
         if(!isMusic(fi)){
             ui.showErrorMessage("@musicSquare.unusableExt");
-            Log.err("Invalid file: " + fi.name());
+            Log.err("Invalid file: " + realName);
             return false;
         }
 
         try{
             for(var f : folder.seq()){
                 if(!f.isDirectory()){
-                    if(getFileName(f).equals(fileName)) f.delete();
+                    if(decodeFileName(f).equals(fileName)) f.delete();
                 }
             }
 
             String settingName = fileName.equals("menu") ? "MCSmenuMusicName" : fileName.equals("editor") ? "MCSeditorMusicName" : "MCSplanetMusicName-" + fileName;
-            Fi to = folder.child(encodeString(fileName) + "__" + fi.length() + "." + fi.extension());
+            String extension = getExtension(fi);
+            Fi to = folder.child(encodeString(fileName) + "__" + fi.length() + "." + extension);
             if(isImport){
-                Core.settings.put(settingName, fi.name());
+                Core.settings.put(settingName, getFileNameWithoutExtension(fi));
                 fi.copyTo(to);
             }else{
                 Core.settings.put(settingName, getMusicName(fi));
@@ -258,7 +262,7 @@ public class CustomMusicLoader {
 
     public String getMusicName(Fi file){
         if(file == null) return "";
-        String name = getFileName(file);
+        String name = decodeFileName(file);
         if(file.parent().equals(musicFolder)) return settings.getString(name.equals("menu") ? "MCSmenuMusicName" : "MCSeditorMusicName", "unknown music");
         else if(file.parent().equals(musicFolder.child("planets"))) return settings.getString("MCSplanetMusicName-" + name, "unknown music");
         else return name;

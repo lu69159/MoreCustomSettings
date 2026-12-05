@@ -34,7 +34,7 @@ public class Track{
         var sound = (CustomSoundControl)control.sound;
         if(!isPreview) ui.loadfrag.show("@downloading");
 
-        var existed = sound.musicLoader.tmp.seq().find(fi -> getFileName(fi).equals(artist + " - " + name) && fi.nameWithoutExtension().lastIndexOf("__") >= 0 && fi.nameWithoutExtension().endsWith(String.valueOf(this.hashCode())));
+        var existed = sound.musicLoader.tmp.seq().find(fi -> decodeFileName(fi).equals(artist + " - " + name) && getFileNameWithoutExtension(fi).lastIndexOf("__") >= 0 && getFileNameWithoutExtension(fi).endsWith(String.valueOf(this.hashCode())));
         if(existed != null && existed.length() > 0){
             done.get(existed);
             return;

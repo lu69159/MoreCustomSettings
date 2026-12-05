@@ -296,6 +296,6 @@ public class CustomSoundControl extends SoundControl{
                 allInGameMusic.add(m);
             }
         }
-        allInGameMusic.sortComparing(music -> getFileName(music.file));
+        allInGameMusic.sortComparing(music -> decodeFileName(music.file));
     }
 }

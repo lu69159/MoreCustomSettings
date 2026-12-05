@@ -49,7 +49,7 @@ public abstract class MusicSeq{
         if(isNamed){
             for(Fi file : folder.seq()){
                 if(isMusic(file) && file.name().lastIndexOf("__") != -1){
-                    if(getFileName(file).equals(name)){
+                    if(decodeFileName(file).equals(name)){
                         try{
                             namedMusic = new Music(file){
                                 @Override
@@ -73,10 +73,10 @@ public abstract class MusicSeq{
                             @Override
                             public void setLooping(boolean isLooping){}
                         });
-                        Log.info("Loaded " + name + " music: " + getFileName(file));
+                        Log.info("Loaded " + name + " music: " + decodeFileName(file));
                     }catch(Exception e){
                         ui.showException(e);
-                        Log.err("Failed to load " + name + " music: " + getFileName(file) + ", because " + e.getMessage());
+                        Log.err("Failed to load " + name + " music: " + decodeFileName(file) + ", because " + e.getMessage());
                     }
                 }else{
                     Log.warn(file.name() + " in " + name + " folder is not a valid music file.");
