@@ -21,6 +21,7 @@ public class MusicTools {
 
     public static String getFileNameWithoutExtension(Fi fi){
         if(!Core.app.isAndroid() || !fi.extension().isEmpty()) return fi.nameWithoutExtension();
+        Log.info("路径: " + fi.file().getAbsolutePath());
         return "unknown music";
     }
 
