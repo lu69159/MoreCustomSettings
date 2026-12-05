@@ -19,12 +19,6 @@ public class MusicTools {
         return extension.equalsIgnoreCase("ogg") || extension.equalsIgnoreCase("mp3") || extension.equalsIgnoreCase("wav");
     }
 
-    public static String getFileNameWithoutExtension(Fi fi){
-        if(!Core.app.isAndroid() || !fi.extension().isEmpty()) return fi.nameWithoutExtension();
-        Log.info("路径: " + fi.file().getAbsolutePath());
-        return "unknown music";
-    }
-
     public static String getExtension(Fi fi){
         if(!fi.extension().isEmpty()) return fi.extension();
         else{
@@ -80,7 +74,7 @@ public class MusicTools {
     }
     public static String decodeFileName(Fi file){
         if(file == null) return "";
-        String realName = getFileNameWithoutExtension(file);
+        String realName = file.nameWithoutExtension();
         int index = realName.lastIndexOf("__");
         if(index < 0) return realName;
         if(!realName.startsWith("encodeName_")) return realName.substring(0, index);
