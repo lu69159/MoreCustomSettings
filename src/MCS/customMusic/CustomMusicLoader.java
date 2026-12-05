@@ -179,6 +179,8 @@ public class CustomMusicLoader {
                     ui.showInfo("@importMusic.imported");
                     reload(name);
                     Events.fire(new RebuildMusicBarEvent());
+                }else{
+                    ui.showErrorMessage("@importMusic.failed");
                 }
             });
         }else{
@@ -186,6 +188,8 @@ public class CustomMusicLoader {
                 if(importNamedMusicFromFi(files, name, true, true)){
                     ui.showInfo("@importMusic.imported");
                     reload(name);
+                }else{
+                    ui.showErrorMessage("@importMusic.failed");
                 }
             });
         }
@@ -195,6 +199,7 @@ public class CustomMusicLoader {
         boolean successImported = true;
         for(var fi : files){
             if(!isMusic(fi)){
+                ui.showErrorMessage("@musicSquare.unusableExt");
                 Log.err("Invalid file: " + fi.name());
                 successImported = false;
                 break;
@@ -211,7 +216,6 @@ public class CustomMusicLoader {
                 successImported = false;
             }
         }
-        if(!successImported) ui.showErrorMessage("@musicSquare.unusableExt");
         return successImported;
     }
     private boolean importNamedMusicFromFi(Fi[] files, String fileName, boolean isImport, boolean isCopied){
