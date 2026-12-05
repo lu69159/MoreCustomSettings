@@ -277,9 +277,9 @@ public class MCS_SettingMenuDialog {
     public void rebuildMusicList(){
         musicListDialog.cont.clearChildren();
         musicListDialog.cont.pane(t -> {
-            buildMusicList(t, "ambient");
-            buildMusicList(t, "dark");
-            buildMusicList(t, "boss");
+            buildMusicList(t, "a");
+            buildMusicList(t, "d");
+            buildMusicList(t, "b");
             buildMusicList(t, "menu");
             buildMusicList(t, "editor");
             buildMusicList(t, "planet");

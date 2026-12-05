@@ -330,17 +330,17 @@ public class musicSquareSearchDialog extends BaseDialog {
             bt.defaults().size(200f, 60f).left();
             bt.button("@importMusic.ambient", Styles.flatt, () -> {
                 dialog.hide();
-                t.download("ambient");
+                t.download("a");
             });
             bt.row();
             bt.button("@importMusic.dark", Styles.flatt, () -> {
                 dialog.hide();
-                t.download("dark");
+                t.download("d");
             });
             bt.row();
             bt.button("@importMusic.boss", Styles.flatt, () -> {
                 dialog.hide();
-                t.download("boss");
+                t.download("b");
             });
             bt.row();
             bt.button("@importMusic.menu", Styles.flatt, () -> {
