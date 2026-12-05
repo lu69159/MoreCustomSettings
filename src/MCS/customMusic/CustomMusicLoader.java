@@ -149,7 +149,7 @@ public class CustomMusicLoader {
                 });
                 if(isPlanetMusic[0]) return;
 
-                m.file.moveTo(m.file.parent().child(encodeString(newName) + "__" + m.file.length() + "." + m.file.extension()));
+                m.file.moveTo(m.file.parent().child(encodeString(newName) + "__" + m.file.length() + "." + getExtension(m.file)));
                 reload(m.file.parent().name());
                 Events.fire(new RebuildMusicBarEvent());
             }
