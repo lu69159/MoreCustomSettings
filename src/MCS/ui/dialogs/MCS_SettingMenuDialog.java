@@ -217,10 +217,10 @@ public class MCS_SettingMenuDialog {
         t.button("@musicList.copy", Icon.copySmall, () -> Events.fire(new MusicImportDialogShowEvent(m, false, true))).padLeft(10);
         t.button("@delete", Icon.trashSmall, r).padLeft(10);
     }
-    private void buildMusicList(Table t, String input){
+    private void buildMusicList(Table t, String name){
         var musicLoader = ((CustomSoundControl)control.sound).musicLoader;
-        String name = input.equals("a") ? "ambient" : input.equals("d") ? "dark" : input.equals("b") ? "boss" : input;
-        t.add("@importMusic." + name).color(Pal.accent).padTop(10f).left().row();
+
+        t.add("@importMusic." + (name.equals("a") ? "ambient" : name.equals("d") ? "dark" : name.equals("b") ? "boss" : name)).color(Pal.accent).padTop(10f).left().row();
         boolean found = false;
         if(name.equals("planet")){
             t.image().color(Pal.accent).height(3).left().fillX().padBottom(3).row();
