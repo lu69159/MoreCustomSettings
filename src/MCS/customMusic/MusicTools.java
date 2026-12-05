@@ -28,7 +28,7 @@ public class MusicTools {
         if(fi == null) return "";
 
         String name = fi.name();
-        if(!name.startsWith("audio") || !Core.app.isAndroid()){
+        if(!fi.extension().isEmpty() || !Core.app.isAndroid()){
             return name;
         }
         Log.warn("Fuck Android(测试信息)");
