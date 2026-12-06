@@ -25,12 +25,40 @@ public class MusicTools {
         if(!fi.extension().isEmpty()) return fi.extension();
         else{
             try(InputStream in = fi.read()){
-                return musicExtension(in.readNBytes(12));
-            }catch(Exception e){
+                return musicExtension(readNBytes(in, 12));
+            }catch(IOException e){
                 Log.err("Failed to read file extension: " + e.getMessage());
                 return "";
             }
         }
+    }
+
+    /**
+     *
+     * @implNote 为兼容Android API 33以下版本而添加的函数
+     */
+    private static byte[] readNBytes(InputStream in, int len) throws IOException {
+        if (len < 0) {
+            throw new IllegalArgumentException("len < 0");
+        }
+        byte[] result = new byte[len];
+        int total = 0;
+        while (total < len) {
+            int n = in.read(result, total, len - total);
+            if (n == -1) {
+                break;
+            }
+            if (n == 0) {
+                int b = in.read();
+                if (b == -1) {
+                    break;
+                }
+                result[total++] = (byte) b;
+            } else {
+                total += n;
+            }
+        }
+        return total == len ? result : java.util.Arrays.copyOf(result, total);
     }
 
     public static String musicExtension(byte[] d){
