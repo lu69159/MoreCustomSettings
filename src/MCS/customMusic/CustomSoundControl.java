@@ -33,6 +33,8 @@ public class CustomSoundControl extends SoundControl{
 
     public CustomMusicLoader musicLoader;
 
+    public float position = 0f;
+
     public CustomSoundControl(){
         mode = MusicMode.valueOf(settings.getString("MCS-musicMode", "normal"));
         enabled = settings.getBool("enableCustomMusic", false);
@@ -107,6 +109,7 @@ public class CustomSoundControl extends SoundControl{
             }
         }else if(state.isMenu()){
             silenced = false;
+            if(position != 0) position = 0f;
             if(ui.planet.isShown()){
                 if(enabled && planetMusicMap.get(ui.planet.state.planet) != null){
                     if(current != null && isSameMusic(current, planetMusicMap.get(ui.planet.state.planet), true)){
@@ -257,6 +260,7 @@ public class CustomSoundControl extends SoundControl{
 
     public void playPreView(Music music){
         if(music == null) return;
+        if(!preview && current != null) lastRandomPlayed = current;
         preview = true;
         if(!isSameMusic(music, previewMusic, false)) previewMusic = music;
     }

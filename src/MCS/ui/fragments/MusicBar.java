@@ -48,7 +48,7 @@ public class MusicBar{
             touchable = Touchable.disabled;
             visible(() -> !musicSlider.visible);
         }};
-        Label musicTimeLabel = new Label(() -> musicSlider.visible ? UI.formatTime(musicSlider.getValue() * 60f) : UI.formatTime(0)){{
+        Label musicTimeLabel = new Label(() -> musicSlider.visible ? UI.formatTime(musicSlider.getValue() * 60f) : UI.formatTime(sound.position * 60f)){{
             touchable = Touchable.disabled;
             setAlignment(Align.center);
             setStyle(Styles.outlineLabel);
@@ -107,9 +107,11 @@ public class MusicBar{
                             if((sound.getLastRandomPlayed() == null)) sound.playRandom();
                             else sound.playMusic(sound.getLastRandomPlayed(),true);
                         }
+                        sound.getCurrent().setPosition(sound.position);
                     }else if(sound.getCurrent() == null){
                         sound.playRandom();
                     }else{
+                        sound.position = sound.getCurrent().getPosition();
                         state.rules.disableMusic = true;
                         sound.getCurrent().stop();
                     }
